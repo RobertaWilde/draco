@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid74539",
+  "B": "/home/dev/feedback/uid74539",
+  "sha": "7ce2244ede27d2af66c1ba52ff1cc8a444882415",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "google",
+    "repo": "draco",
+    "sha": "7ce2244ede27d2af66c1ba52ff1cc8a444882415"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "draco",
+    "cloneUrl": "https://github.com/RobertaWilde/draco.git"
+  },
+  "at": "2026-12-08T23:32:40.402Z"
+}

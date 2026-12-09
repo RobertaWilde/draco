@@ -15,6 +15,8 @@
 #ifndef DRACO_COMPRESSION_MESH_TRAVERSER_TRAVERSER_BASE_H_
 #define DRACO_COMPRESSION_MESH_TRAVERSER_TRAVERSER_BASE_H_
 
+#include <cstdint>
+
 #include "draco/mesh/corner_table.h"
 
 namespace draco {
@@ -35,8 +37,8 @@ class TraverserBase {
   virtual void Init(const CornerTable* corner_table,
                     TraversalObserver traversal_observer) {
     corner_table_ = corner_table;
-    is_face_visited_.assign(corner_table->num_faces(), false);
-    is_vertex_visited_.assign(corner_table_->num_vertices(), false);
+    is_face_visited_.assign(corner_table->num_faces(), 0);
+    is_vertex_visited_.assign(corner_table_->num_vertices(), 0);
     traversal_observer_ = traversal_observer;
   }
 
@@ -46,7 +48,7 @@ class TraverserBase {
     if (face_id == kInvalidFaceIndex) {
       return true;  // Invalid faces are always considered as visited.
     }
-    return is_face_visited_[face_id.value()];
+    return is_face_visited_[face_id.value()] != 0;
   }
 
   // Returns true if the face containing the given corner was visited.
@@ -54,17 +56,17 @@ class TraverserBase {
     if (corner_id == kInvalidCornerIndex) {
       return true;  // Invalid faces are always considered as visited.
     }
-    return is_face_visited_[corner_id.value() / 3];
+    return is_face_visited_[corner_id.value() / 3] != 0;
   }
 
   inline void MarkFaceVisited(FaceIndex face_id) {
-    is_face_visited_[face_id.value()] = true;
+    is_face_visited_[face_id.value()] = 1;
   }
   inline bool IsVertexVisited(VertexIndex vert_id) const {
-    return is_vertex_visited_[vert_id.value()];
+    return is_vertex_visited_[vert_id.value()] != 0;
   }
   inline void MarkVertexVisited(VertexIndex vert_id) {
-    is_vertex_visited_[vert_id.value()] = true;
+    is_vertex_visited_[vert_id.value()] = 1;
   }
 
   inline const CornerTable* corner_table() const { return corner_table_; }
@@ -78,8 +80,8 @@ class TraverserBase {
  private:
   const CornerTable* corner_table_;
   TraversalObserverT traversal_observer_;
-  std::vector<bool> is_face_visited_;
-  std::vector<bool> is_vertex_visited_;
+  std::vector<uint8_t> is_face_visited_;
+  std::vector<uint8_t> is_vertex_visited_;
 };
 
 }  // namespace draco

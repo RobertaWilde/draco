@@ -100,7 +100,7 @@ bool MeshPredictionSchemeConstrainedMultiParallelogramDecoder<
       this->mesh_data().vertex_to_data_map();
 
   // Current position in the |is_crease_edge_| array for each context.
-  std::vector<int> is_crease_edge_pos(kMaxNumParallelograms, 0);
+  int is_crease_edge_pos[kMaxNumParallelograms] = {0};
 
   // Used to store predicted value for multi-parallelogram prediction.
   std::vector<DataTypeT> multi_pred_vals(num_components);

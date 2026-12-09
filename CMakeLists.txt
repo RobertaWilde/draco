@@ -1106,6 +1106,14 @@ else()
       INCLUDES ${draco_include_paths}
       LIB_DEPS ${draco_dependency})
 
+    draco_add_executable(
+      NAME draco_bench
+      SOURCES "${CMAKE_SOURCE_DIR}/bench/draco_bench.cc"
+               ${draco_io_sources}
+      DEFINES ${draco_defines}
+      INCLUDES ${draco_include_paths}
+      LIB_DEPS ${draco_dependency})
+
     if(DRACO_TRANSCODER_SUPPORTED)
       draco_add_executable(
         NAME draco_transcoder

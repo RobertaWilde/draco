@@ -545,6 +545,9 @@ int MeshEdgebreakerDecoderImpl<TraversalDecoder>::DecodeConnectivity(
   // removes the top edge from the stack and TOPOLOGY_E adds a new edge to the
   // stack.
   std::vector<CornerIndex> active_corner_stack;
+  // The active edge stack never holds more than one entry per decoded face,
+  // so reserve up-front to avoid repeated reallocations while decoding.
+  active_corner_stack.reserve(std::max(1, num_symbols / 2));
 
   // Additional active edges may be added as a result of topology split events.
   // They can be added in arbitrary order, but we always know the split symbol
